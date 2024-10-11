@@ -1,3 +1,3 @@
 # Team decisions
 
- - [Agile strategies]()
+ - [Agile strategies](https://github.com/corewar-teamprojekt/corewar/wiki/Agile-strategies)
