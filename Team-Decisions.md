@@ -1,0 +1,3 @@
+# Team decisions
+
+ - [Agile strategies]()
