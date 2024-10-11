@@ -8,3 +8,6 @@ If you feel confident enough to push directly to main (as described in [here](ht
 
 ## Architecture
 We want to work with a hexagonal / clean architecture in the backend.
+
+## Documentation
+Every developer is responsible by themselves for writing javadoc / doc comments in general for their methods and docs in general. Please be thorough with writing docs!
