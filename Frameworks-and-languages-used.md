@@ -24,3 +24,7 @@ https://jestjs.io/
 
 ## E2E tests
 https://playwright.dev/
+
+## Linting and Formatting
+Linter: [ESLint](https://eslint.org/)
+Formatter: [Prettier](https://prettier.io/)
