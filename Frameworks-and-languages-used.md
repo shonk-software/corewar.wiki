@@ -26,5 +26,5 @@ https://jestjs.io/
 https://playwright.dev/
 
 ## Linting and Formatting
-Linter: [ESLint](https://eslint.org/)
-Formatter: [Prettier](https://prettier.io/)
+[ESLint](https://eslint.org/)
+[Prettier](https://prettier.io/)
