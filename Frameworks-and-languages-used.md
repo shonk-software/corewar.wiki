@@ -29,5 +29,5 @@ https://jestjs.io/
 https://playwright.dev/
 
 ## Linting and Formatting
-[ESLint](https://eslint.org/)
-[Prettier](https://prettier.io/)
+[ESLint](https://eslint.org/)  
+[Prettier](https://prettier.io/): `npx prettier src --write`  
