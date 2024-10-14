@@ -9,6 +9,10 @@ https://ktor.io/
 https://junit.org/junit5/  
 https://site.mockito.org/ (?)
 
+## Linting and Formatting
+[ktlint:](https://github.com/pinterest/ktlint) `./gradlew ktfmtFormat`  
+[ktfmt:](https://github.com/facebook/ktfmt) `./gradlew ktlintFormat`  
+
 # Frontend
 ## Mockups & Design
 https://penpot.app/
