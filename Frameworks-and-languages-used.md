@@ -23,7 +23,8 @@ https://www.typescriptlang.org/
 https://react.dev/
 
 ## Unit tests
-https://jestjs.io/
+https://vitest.dev/
+https://testing-library.com/docs/react-testing-library/intro/
 
 ## E2E tests
 https://playwright.dev/
