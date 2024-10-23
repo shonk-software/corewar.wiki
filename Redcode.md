@@ -65,3 +65,20 @@ If a predecrement or postincrement addressing mode is used, the intermediate val
 - decremented and then used as a pointer in the case of a predecrement.
 - used as a pointer and then incremented in the case of a postincrement.
 
+## Instruction Set
+
+### DAT
+
+Kill the process. When all processes of a player are killed, they lose.
+
+### MOV
+
+Copies data from the source address to the destination address. The specific data is determined by the modifier. For example, the `AB` modifier copies the a-field from the source instruction to the b-field of the destination instruction. The `I` modifier copies the entire instruction.
+
+### Arithmetic Instructions (ADD, SUB, MUL, DIV, MOD)
+
+`ADD`, `SUB`, `MUL`, `DIV` and `MOD` are all very similar, just computing the specified mathematical operation on the arguments specified by the modifier. For example, the `ADD.AB` instruction would add the a-field of the source instruction and the b-field of the destination instruction and save it to the b-field of the destination instruction. The `I` and the `F` modifiers act the same, computing the operation of the a-fields and the b-fields, then saving the result in the respective field in the destination instruction.
+
+#### Special cases
+
+Division by zero using the `DIV` or `MOD` instructions acts like a `DAT` instruction, killing the process and leaving the destination unchanged. If two divisions are done using the `F` or `X` modifiers, and one is a divide by zero, the other division is still performed.
