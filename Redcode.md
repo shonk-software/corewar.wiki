@@ -71,7 +71,7 @@ If a predecrement or postincrement addressing mode is used, the intermediate val
 
 Kill the process. When all processes of a player are killed, they lose.
 
-### MOV
+### MOV (Move)
 
 Copies data from the source address to the destination address. The specific data is determined by the modifier. For example, the `AB` modifier copies the a-field from the source instruction to the b-field of the destination instruction. The `I` modifier copies the entire instruction.
 
@@ -82,3 +82,47 @@ Copies data from the source address to the destination address. The specific dat
 #### Special cases
 
 Division by zero using the `DIV` or `MOD` instructions acts like a `DAT` instruction, killing the process and leaving the destination unchanged. If two divisions are done using the `F` or `X` modifiers, and one is a divide by zero, the other division is still performed.
+
+### JMP (Jump)
+
+Jumps to (queues) the instruction pointed at by the a-field.
+
+### JMZ (Jump if zero)
+
+This instruction works similar to JMP in that it jumps to (queues) the instruction pointed at by the a-field. However, it only does that after looking at the instruction pointed to by the b-field. The jump is only done if the a- or b-field (or both) of this instruction is zero. Which fields are looked at is determined by the modifier:
+
+- `A`, `BA`: Jumps if the a-field of the instruction is zero
+- `B`, `AB`: Jumps if the b-field of the instruction is zero
+- `I`, `X`, `F`: Jumps only if *both* fields of the instruction are zero
+
+### JMN (Jump if not zero)
+
+Works like JMZ, but jumps if the tested value is not zero. If two values are tested (`I`, `X`, `F` modifiers), then the jump is executed if *either* of the fields are non-zero.
+
+### DJN (Decrement, then jump if not zero)
+
+Works like JMN, but the a- and/or b-fields of the instruction pointed at by the b-field are decremented by one *before testing*.
+
+### SPL (Split)
+
+Creates a new process that starts at the instruction pointed to by the a-field. This new process is queued after the executing the SPL instruction. So the new process will be executed *after* the current one has been executed again.
+
+### SEQ (Skip if equal) / CMP (Compare)
+
+> Note: CMP is the old name for the instruction before SNE was created. In modern standards, SEQ should be used.
+
+Compares two instructions and skips the next instruction if they are equal. The fields being compared are dependent on the modifier. The `I` modifier compares the opcode and modifier as well, but ignore the address modes.
+
+### SNE (Skip if not equal)
+
+Works like SEQ, but skips the next instruction if the tested instructions are not equal.
+
+### SLT (Skip if less than)
+
+Skips the next instruction if field(s) in the address pointed at by the a-field are less than the field(s) in the address pointed at by the b-field. The tested fields are specified by the modifier. If the modifier causes two comparisons (`I`, `F`, `X`), *both* need to be true for the next instruction to be skipped. The `I` modifier acts like the `F` modifier, since opcodes do not have an order to them.
+
+### NOP (No operation)
+
+Does nothing.
+
+
