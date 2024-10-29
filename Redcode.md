@@ -65,6 +65,25 @@ If a predecrement or postincrement addressing mode is used, the intermediate val
 - decremented and then used as a pointer in the case of a predecrement.
 - used as a pointer and then incremented in the case of a postincrement.
 
+## Modifier
+
+Modifiers change the operators an instruction works on.
+
+- `A`: Operates on the a-field of the source-instruction and the a-field of the destination-instruction.
+  - Example: `ADD.A $1, $2` adds the a-field of instruction 1 to the a-field of instruction 2. The result is saved in the a-field of instruction 2.
+- `B`: Operates on the b-field of the source-instruction and the b-field of the destination-instruction.
+  - Example: `ADD.B $1, $2` adds the b-field of instruction 1 to the b-field of instruction 2. The result is saved in the b-field of instruction 2.
+- `AB`: Operates on the a-field of the source-instruction and the b-field of the destination-instruction.
+  - Example: `ADD.AB $1, $2` adds the a-field of instruction 1 to the b-field of instruction 2. The result is saved in the b-field of instruction 2.
+- `BA`: Operates on the b-field of the source-instruction and the a-field of the destination-instruction.
+  - Example: `ADD.BA $1, $2` adds the b-field of instruction 1 to the a-field of instruction 2. The result is saved in the a-field of instruction 2.
+- `F`: Operates on both the a-field of both instructions and the b-field of both instructions respectively. Basically combines the `A` and `B` modifiers.
+  - Example: `ADD.F $1, $2` adds the a-field of instruction 1 to the a-field of instruction 2 as well as the b-field of instruction 1 to the b-field of instruction 2. The result is saved in the respective field.
+- `X`: Basically combines the `AB` and `BA` modifiers. Works like `F`, but with opposing fields.
+  - Example: `ADD.X $1, $2` adds the a-field of instruction 1 to the b-field of instruction 2 and saves the result in the b-field of instruction 2. Then it adds the b-field of instruction 1 to the a-field of instruction 2 and saves the result in the a-field of instruction 2.
+- `I`: Operates on the whole instruction. Only used with `MOV` and comparison instructions (`SEQ`, `SNE`). The specifics depend a bit on the instruction itself.
+  - Example: `MOV.I $1, $2` moves the entire instruction 1 including opcode and address modes to instruction 2.
+
 ## Instruction Set
 
 ### DAT
@@ -111,7 +130,7 @@ Creates a new process that starts at the instruction pointed to by the a-field. 
 
 > Note: CMP is the old name for the instruction before SNE was created. In modern standards, SEQ should be used.
 
-Compares two instructions and skips the next instruction if they are equal. The fields being compared are dependent on the modifier. The `I` modifier compares the opcode and modifier as well, but ignore the address modes.
+Compares two instructions and skips the next instruction if they are equal. The fields being compared are dependent on the modifier. The `I` modifier compares the opcode and modifier as well, but ignores the address modes.
 
 ### SNE (Skip if not equal)
 
