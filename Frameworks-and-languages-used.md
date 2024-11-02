@@ -4,22 +4,23 @@ https://kotlinlang.org/
 
 ## Framework
 https://ktor.io/
+https://insert-koin.io/
 
 ## Unit & integration tests
 https://junit.org/junit5/  
-https://site.mockito.org/ (?)
+https://mockk.io/
 
 ## Linting and Formatting
 [ktfmt:](https://github.com/facebook/ktfmt) `./gradlew ktfmtFormat`  
 
 # Frontend
 ## Mockups & Design
-https://penpot.app/
+https://www.figma.com/
 
 ## Language
 https://www.typescriptlang.org/
 
-## Framework
+## Framework / Library
 https://react.dev/
 
 ## Unit tests
