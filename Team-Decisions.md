@@ -47,3 +47,9 @@ Incorrectly formatted code and/or code that does not pass the linter will not be
 
 #### Pre-Commit hooks
 Our lovely infra team has crafted a handful of pre-commit hooks which **everyone** should install. They ensure on your side that unfit commits don't even get created instead of getting rejected later through the automated PR checks. They exist to aid **you**.
+
+
+### Issues / Stories
+As mentioned above, @0815Sailsman or @flamion are responsible for writing new stories and populating the backlog. If there is not enough work, please contact one or both of them (ideally through a role ping in the discord).
+
+If you find a bug, feel free to open a bug ticket yourself, there is a template which you can just use (you will get asked which template to use when creating a new issue).
