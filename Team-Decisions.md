@@ -54,6 +54,7 @@ As mentioned above, @0815Sailsman or @flamion are responsible for writing new st
 
 If you find a bug, feel free to open a bug ticket yourself, there is a template which you can just use (you will get asked which template to use when creating a new issue).
 
+
 ### Pull Requests
 All changes should be submitted through pull requests. One or more reviewers should be assigned and ideally notified through discord that you've assigned them and are awaiting review. The story you are working on should be moved to `Awaiting Review` on the board.
 
@@ -64,3 +65,9 @@ The reviewers should carefully review the changes, ensuring that the story is im
 Once they are sufficiently satisfied, they should approve the pull request and ideally notify the person awaiting review that they're finished their review and approved it. If they request changes, the person should ideally also be notified.
 
 After approval has been given, the person who opened the pull request is the one who merges the changes. The reviewer should not merge for them.
+
+
+### Comments
+Comments should be needed sparingly, the code itself should be clear enough. If you write comments, they should especially contain _why_ something happens and not _how_, as that is visible by reading the code, the why is not always as obvious.
+That doesn't mean you should never write any comments of how things are done / what the code is doing, just that those should be reserved for especially complex pieces of code.
+Always write the code and comments to aid people unfamiliar with those parts of the codebase in understanding **what** is happening and **why** so that they can easily and safely make changes if needed.
