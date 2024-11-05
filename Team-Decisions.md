@@ -12,12 +12,12 @@ We decided in the team to roughly follow the [**extreme programming**](https://g
 
 ## Development strategies
 ### Testing
-We as a team decided to put a lot of focus on testing our application. Especially the Bytecode VM should be tested extensively. If it fits your situation, try to apply [**TDD**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#test-driven-development).
+We as a team decided to put a lot of focus on testing our application. Especially the VM should be tested extensively. If it fits your situation, try to apply [**TDD**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#test-driven-development).
 In general, try to unit test more complex logic sections, by themselves, integration test stuff like endpoints, and e2e test larger workflows (e.g. an entire game walkthrough).
 
 ### Git workflow
 When it comes to our git workflow, we try to be relatively flexible. Your as a developer are responsible for deciding, if your current ticket / story / preference requires you to work on a branch inspired by [**gitflow**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#test-driven-development) or not. 
-If you feel confident enough to adopt [**trunk based development**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#trunk-based-development) feel free to do that aswell.
+If you feel confident enough to adopt [**trunk based development**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#trunk-based-development) feel free to do that as well, but please contact @0815Sailsman or @flamion first. (You will need to anyways, as pushing directly to main is disabled and you will need to be granted access to do that).
 
 ### Architecture
 We want to work with a [**hexagonal / clean architecture**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#hexagonal--clean-architecture) in the backend.
@@ -46,10 +46,18 @@ No unformatted code should be committed, run the linters and formatters prior to
 Incorrectly formatted code and/or code that does not pass the linter will not be accepted in pull requests, this is also enforced through automated actions.
 
 #### Pre-Commit hooks
-Our lovely infra team has crafted a handful of pre-commit hooks which **everyone** should install. They ensure on your side that unfit commits don't even get created instead of getting rejected later through the automated PR checks. They exist to aid **you**.
+Our lovely infra team has crafted a handful of pre-commit hooks which **everyone** should install. They ensure on your side that unfit commits don't even get created, instead of getting rejected later through the automated PR checks. They exist to aid **you**.
 
 
 ### Issues / Stories
 As mentioned above, @0815Sailsman or @flamion are responsible for writing new stories and populating the backlog. If there is not enough work, please contact one or both of them (ideally through a role ping in the discord).
 
 If you find a bug, feel free to open a bug ticket yourself, there is a template which you can just use (you will get asked which template to use when creating a new issue).
+
+### Pull Requests
+All changes should be submitted through pull requests. One or more reviewers should be assigned and ideally notified through discord that you've assigned them and are awaiting review. The story you are working on should be moved to `Awaiting Review` on the board.
+
+The reviewers should carefully review the changes, ensuring that the story is implemented correctly and that the code is well tested. They should not approve a pull request until all issues raised have been resolved.
+Once they are sufficiently satisfied, they should approve the pull request and ideally notify the person awaiting review that they're finished their review and approved it. If they request changes, the person should ideally also be notified.
+
+After approval has been given, the person who opened the pull request is the one who merges the changes. The reviewer should not merge for them.
