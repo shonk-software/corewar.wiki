@@ -57,6 +57,9 @@ If you find a bug, feel free to open a bug ticket yourself, there is a template 
 ### Pull Requests
 All changes should be submitted through pull requests. One or more reviewers should be assigned and ideally notified through discord that you've assigned them and are awaiting review. The story you are working on should be moved to `Awaiting Review` on the board.
 
+Stories should be linked to the pull requests so that they get closed automatically once the PR is merged.
+In any case, the person working on the story should check if the story was correctly closed once the PR has been merged.
+
 The reviewers should carefully review the changes, ensuring that the story is implemented correctly and that the code is well tested. They should not approve a pull request until all issues raised have been resolved.
 Once they are sufficiently satisfied, they should approve the pull request and ideally notify the person awaiting review that they're finished their review and approved it. If they request changes, the person should ideally also be notified.
 
