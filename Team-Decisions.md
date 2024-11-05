@@ -24,3 +24,26 @@ We want to work with a [**hexagonal / clean architecture**](https://github.com/c
 
 ### Documentation
 Every developer is responsible by themselves for writing javadoc / doc comments in general for their methods and docs in general. Please be thorough with writing docs!
+
+
+### Commit Rules
+As a team we decided that we have a few rules to keep the git history clean and easily navigable and also ensure code quality.
+#### Commit messages
+Our commit messages should adhere to the following format `[#123] Make xyz do wombo` or `[#123, #456] Make foo do the bar`.
+
+That means, first the issue(s)/stories worked on in the commit get referenced in square brackets.
+
+The commit message itself should be written in **passive form** i.e. "Address feedback" or "Rename parser package to compiler", as if you are telling git what to do to create the changes contained in the commit.
+
+For **minor** changes that do not have a linked story, you can use `[#0]`. If the change is a bit larger than just minor, just ask @0815Sailsman or @flamion on how to proceed. Either a story will be created for the change or you'll get told to just use `[#0]`
+
+#### Atomic commits
+Commits should be atomic, i.e. contain only related changes. If you do a "drive by fix", put it in a separate commit. Don't put two unrelated changes in a single commit. This is useful for keeping track of what happened, finding bugs via git-bisect or simply reverting just a single change.
+
+#### Formatting / Clean code
+No unformatted code should be committed, run the linters and formatters prior to committing.
+
+Incorrectly formatted code and/or code that does not pass the linter will not be accepted in pull requests, this is also enforced through automated actions.
+
+#### Pre-Commit hooks
+Our lovely infra team has crafted a handful of pre-commit hooks which **everyone** should install. They ensure on your side that unfit commits don't even get created instead of getting rejected later through the automated PR checks. They exist to aid **you**.
