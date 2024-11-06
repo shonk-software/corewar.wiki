@@ -172,3 +172,43 @@ Loads the value from the p-space memory location referenced by the a-field into 
 #### Quirks
 
 P-space instructions cannot store or load two values at the same time. Because of this, the `I`, `F` and `X` modifiers act like the `B` modifier.
+
+#### PIN (P-space Identification Number)
+
+PIN is used very rarely. PIN can identify a p-space, allowing multiple processes with the same PIN to share it.
+
+### FOR loops
+
+The FOR-ROF construct can be used to repeat code without copy-pasting. It looks like this:
+
+```
+FOR 5
+MOV 0, 1
+ROF
+```
+
+This gets expanded to:
+
+```
+MOV 0, 1
+MOV 0, 1
+MOV 0, 1
+MOV 0, 1
+MOV 0, 1
+```
+
+This can become an issue when labels are used, as it will result in multiple definitions for the same label. In that case, another feature can be used:
+
+```
+N FOR 3
+label&N MOV label&n, label&n+10
+ROF
+```
+
+This gets expanded to:
+
+```
+label01 MOV label01, label01+10
+label02 MOV label02, label02+10
+label03 MOV label03, label03+10
+```
