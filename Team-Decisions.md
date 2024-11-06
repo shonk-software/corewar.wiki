@@ -16,8 +16,8 @@ We as a team decided to put a lot of focus on testing our application. Especiall
 In general, try to unit test more complex logic sections, by themselves, integration test stuff like endpoints, and e2e test larger workflows (e.g. an entire game walkthrough).
 
 ### Git workflow
-When it comes to our git workflow, we try to be relatively flexible. Your as a developer are responsible for deciding, if your current ticket / story / preference requires you to work on a branch inspired by [**gitflow**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#test-driven-development) or not. 
-If you feel confident enough to adopt [**trunk based development**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#trunk-based-development) feel free to do that as well, but please contact @0815Sailsman or @flamion first. (You will need to anyways, as pushing directly to main is disabled and you will need to be granted access to do that).
+We develop our code test driven as far as possible. Work happens in branches and gets reviewed by a minimum of 1 other person that has to approve your changes.
+Except for some infra stuff, nothing gets pushed directly to main.
 
 ### Architecture
 We want to work with a [**hexagonal / clean architecture**](https://github.com/corewar-teamprojekt/corewar/wiki/Glossary-and-References#hexagonal--clean-architecture) in the backend.
