@@ -144,4 +144,31 @@ Skips the next instruction if field(s) in the address pointed at by the a-field 
 
 Does nothing.
 
+## Common extensions
 
+### P-Space
+
+The p-space (private space) extension implements a memory space for each program. A p-space can only be accessed by the respective program, and its data persists over a multi-round game. Contrary to the normal memory core, the p-space stores only integers, not full instructions. However, it is still circular.
+
+#### Instructions
+
+##### STP (Store private)
+
+Stores the value referenced by the a-field into the p-space memory location referenced by the b-field. For example:
+
+```
+STP.B  2, 3
+...
+DAT    #0, #10
+DAT    #0, #7
+```
+
+This code would store the number 10 into the p-space memory location 7.
+
+##### LDP (Load private)
+
+Loads the value from the p-space memory location referenced by the a-field into the instruction referenced by the b-field. It generally works similar to the STP instruction.
+
+#### Quirks
+
+P-space instructions cannot store or load two values at the same time. Because of this, the `I`, `F` and `X` modifiers act like the `B` modifier.
