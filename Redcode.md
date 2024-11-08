@@ -130,11 +130,11 @@ Creates a new process that starts at the instruction pointed to by the a-field. 
 
 > Note: CMP is the old name for the instruction before SNE was created. In modern standards, SEQ should be used.
 
-Compares two instructions and skips the next instruction if they are equal. The fields being compared are dependent on the modifier. The `I` modifier compares the opcode and modifier as well, but ignores the address modes.
+Compares two instructions and skips the next instruction if they are equal. The fields being compared are dependent on the modifier. The `I` modifier compares the opcode and modifier as well, but ignores the address modes. If two fields are tested, both have the be equal for the skip to occur.
 
 ### SNE (Skip if not equal)
 
-Works like SEQ, but skips the next instruction if the tested instructions are not equal.
+Works like SEQ, but skips the next instruction if the tested instructions are not equal. If two fields are tested, it is sufficient for any pair of them to be different for the skip to occur.
 
 ### SLT (Skip if less than)
 
