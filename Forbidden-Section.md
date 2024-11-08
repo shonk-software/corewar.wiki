@@ -1,4 +1,4 @@
-# DO NOT DO THIS
+# Reverting a Merge Commit --- DO NOT DO THIS
 ## Example:
 
 `git log`:
