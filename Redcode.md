@@ -88,7 +88,7 @@ Modifiers change the operators an instruction works on.
 
 ### DAT
 
-Kill the process. When all processes of a player are killed, they lose.
+Kills the process. When all processes of a player are killed, they lose.
 
 ### MOV (Move)
 
