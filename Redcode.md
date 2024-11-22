@@ -8,6 +8,26 @@
 
 # Guide
 
+## Game Structure
+
+CoreWar is played by two or more players. Each player submits a program written in the RedCode programming language. These programs are then loaded into a shared memory and executed in turns. Using RedCode, programs can modify themselves and other programs.
+
+### The Memory Core
+
+The memory core holds all instructions of all programs. It is structured as a circular array, with the smallest unit of memory being a single instruction. Due to the circular nature, all addresses can be seen as being modulo the core size. For example, if a write happens to absolute address 8010, with the core having a size of 8000, the write will actually happen at absolute address 10.
+
+#### Relative addressing
+
+Addresses in RedCode are actually written as a relative index from the currently executing instruction. If an instruction sits at absolute index 10 in the memory core, and it writes to address 2, it writes to the address 2 spaces further ahead in memory, which would be absolute index 12. Similarly, it an instruction at absolute address 5 reads from instruction -3, it reads 3 spaces behind it in memory, that being absolute index 2.
+
+### Processes
+
+Every player starts with a single process at the first instruction of their submitted program. After an instruction is executed, the next instruction is added to the process queue. In case of specific instructions like the jump instruction (`JMP`) for example, instead of the next instruction being queued, the jump target is queued. Using the split instruction (`SPL`), a player can create a new process at a specific location. This new process is queued in addition to the next instruction, but AFTER it.
+
+#### Killing processes
+
+Some instructions, namely the `DAT` instruction as well as `DIV` and `MOD` in case the divisor is zero, do not queue any next instruction, effectively killing the process. When a player loses all processes, they lose.
+
 ## Instructions
 
 An instruction looks like the following:
