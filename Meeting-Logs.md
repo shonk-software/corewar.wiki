@@ -1,0 +1,1 @@
+All meeting logs are documented after all team meetings and get uploaded in markdown form to the private repository "university documents"
